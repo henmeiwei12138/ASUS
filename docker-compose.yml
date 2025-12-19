@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  xiaohongshu-crawler:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xiaohongshu-crawler-api
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TZ=Asia/Shanghai
+    volumes:
+      # 可选：挂载日志目录
+      - ./logs:/app/logs
+      # 可选：挂载数据目录
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
